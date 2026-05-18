@@ -1,0 +1,678 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9a9aeb73-20260127 OPENFOAM=2312 patch=260127 version=2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : surfaceFeatureExtract
+Date   : May 18 2026
+Time   : 13:03:52
+Host   : luca
+PID    : 4988
+I/O    : uncollated
+Case   : /home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+
+Note: Feature line extraction only valid on closed manifold surfaces
+
+Reading surfaceFeatureExtractDict
+
+Surfaces     : Monocoque.obj
+Output       : Monocoque
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 5256923 in 1 region(s)
+Vertices     : 2629800
+Bounding Box : (-0.912 -0.4 0.034318) (1.89724 0.4 1.03633)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 10055
+    edges  : 78162
+    of which
+        region edges   : 2729
+        external edges : 38447
+        internal edges : 36986
+
+Final Feature set:
+    points : 69150
+    of which
+        convex             : 4098
+        concave            : 387
+        mixed              : 5570
+        non-feature        : 59095
+    edges  : 78162
+    of which
+        external edges     : 47823
+        internal edges     : 27610
+        flat edges         : 0
+        open edges         : 2729
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/Monocoque.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/Monocoque.eMesh"
+Surfaces     : Monocoque_duct.obj
+Output       : Monocoque_duct
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 183056 in 1 region(s)
+Vertices     : 92833
+Bounding Box : (0.985 -0.225997 0.154511) (1.71976 0.225997 0.273616)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 174
+    edges  : 7237
+    of which
+        region edges   : 2618
+        external edges : 2022
+        internal edges : 2597
+
+Final Feature set:
+    points : 7137
+    of which
+        convex             : 24
+        concave            : 8
+        mixed              : 142
+        non-feature        : 6963
+    edges  : 7237
+    of which
+        external edges     : 2043
+        internal edges     : 2576
+        flat edges         : 0
+        open edges         : 2618
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/Monocoque_duct.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/Monocoque_duct.eMesh"
+Surfaces     : RadiatorDuct.obj
+Output       : RadiatorDuct
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 342504 in 1 region(s)
+Vertices     : 171252
+Bounding Box : (1.6753 0.234451 0.073332) (1.88344 0.379977 0.290591)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 324
+    edges  : 7611
+    of which
+        region edges   : 0
+        external edges : 7292
+        internal edges : 319
+
+Final Feature set:
+    points : 7365
+    of which
+        convex             : 143
+        concave            : 0
+        mixed              : 181
+        non-feature        : 7041
+    edges  : 7611
+    of which
+        external edges     : 7309
+        internal edges     : 302
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/RadiatorDuct.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/RadiatorDuct.eMesh"
+Surfaces     : Susp.obj
+Output       : Susp
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 40616 in 1 region(s)
+Vertices     : 20332
+Bounding Box : (-0.18179 -0.60559 0.093688) (1.65924 0.60559 0.604964)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 689
+    edges  : 19277
+    of which
+        region edges   : 0
+        external edges : 13335
+        internal edges : 5942
+
+Final Feature set:
+    points : 18862
+    of which
+        convex             : 44
+        concave            : 138
+        mixed              : 507
+        non-feature        : 18173
+    edges  : 19277
+    of which
+        external edges     : 13351
+        internal edges     : 5926
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/Susp.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/Susp.eMesh"
+Surfaces     : Upright.obj
+Output       : Upright
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 1014036 in 1 region(s)
+Vertices     : 507026
+Bounding Box : (-0.176741 -0.62473 0.091793) (1.625 0.62473 0.285902)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 560
+    edges  : 13600
+    of which
+        region edges   : 0
+        external edges : 7929
+        internal edges : 5671
+
+Final Feature set:
+    points : 13128
+    of which
+        convex             : 185
+        concave            : 46
+        mixed              : 329
+        non-feature        : 12568
+    edges  : 13600
+    of which
+        external edges     : 8271
+        internal edges     : 5329
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/Upright.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/Upright.eMesh"
+Surfaces     : Tyre_Plinth_FL.obj
+Output       : Tyre_Plinth_FL
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 80774 in 1 region(s)
+Vertices     : 40389
+Bounding Box : (-0.050692 -0.711555 -0.026) (0.050692 -0.528493 0.005138)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 27
+    edges  : 955
+    of which
+        region edges   : 0
+        external edges : 913
+        internal edges : 42
+
+Final Feature set:
+    points : 930
+    of which
+        convex             : 8
+        concave            : 0
+        mixed              : 19
+        non-feature        : 903
+    edges  : 955
+    of which
+        external edges     : 925
+        internal edges     : 30
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/Tyre_Plinth_FL.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/Tyre_Plinth_FL.eMesh"
+Surfaces     : Tyre_Plinth_FR.obj
+Output       : Tyre_Plinth_FR
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 80772 in 1 region(s)
+Vertices     : 40388
+Bounding Box : (-0.050692 0.528493 -0.026) (0.050692 0.711555 0.005138)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 27
+    edges  : 954
+    of which
+        region edges   : 0
+        external edges : 914
+        internal edges : 40
+
+Final Feature set:
+    points : 929
+    of which
+        convex             : 10
+        concave            : 0
+        mixed              : 17
+        non-feature        : 902
+    edges  : 954
+    of which
+        external edges     : 926
+        internal edges     : 28
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/Tyre_Plinth_FR.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/Tyre_Plinth_FR.eMesh"
+Surfaces     : Tyre_Plinth_Rear.obj
+Output       : Tyre_Plinth_Rear
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 161546 in 1 region(s)
+Vertices     : 80777
+Bounding Box : (1.47931 -0.711555 -0.026) (1.58069 0.711555 0.005138)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 92
+    edges  : 2266
+    of which
+        region edges   : 0
+        external edges : 1892
+        internal edges : 374
+
+Final Feature set:
+    points : 2200
+    of which
+        convex             : 40
+        concave            : 10
+        mixed              : 42
+        non-feature        : 2108
+    edges  : 2266
+    of which
+        external edges     : 2000
+        internal edges     : 266
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/Tyre_Plinth_Rear.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/Tyre_Plinth_Rear.eMesh"
+Surfaces     : Undertray.obj
+Output       : Undertray
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 3045780 in 1 region(s)
+Vertices     : 1522890
+Bounding Box : (0.11524 -0.715224 0.0349) (1.48 0.715224 0.392625)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 6682
+    edges  : 64593
+    of which
+        region edges   : 0
+        external edges : 45782
+        internal edges : 18811
+
+Final Feature set:
+    points : 61189
+    of which
+        convex             : 3071
+        concave            : 80
+        mixed              : 3531
+        non-feature        : 54507
+    edges  : 64593
+    of which
+        external edges     : 49745
+        internal edges     : 14848
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/Undertray.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/Undertray.eMesh"
+Surfaces     : FW.obj
+Output       : FW
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 3936886 in 1 region(s)
+Vertices     : 1968431
+Bounding Box : (-0.88555 -0.791853 0.054867) (-0.30285 0.791853 0.37484)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 23186
+    edges  : 125636
+    of which
+        region edges   : 2
+        external edges : 59825
+        internal edges : 65809
+
+Final Feature set:
+    points : 104482
+    of which
+        convex             : 10996
+        concave            : 862
+        mixed              : 11328
+        non-feature        : 81296
+    edges  : 125636
+    of which
+        external edges     : 87833
+        internal edges     : 37801
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 2
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/FW.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/FW.eMesh"
+Surfaces     : Diffuser.obj
+Output       : Diffuser
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 101950 in 1 region(s)
+Vertices     : 50977
+Bounding Box : (1.7123 -0.269799 0.035) (1.953 0.269799 0.152345)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 125
+    edges  : 3398
+    of which
+        region edges   : 0
+        external edges : 3295
+        internal edges : 103
+
+Final Feature set:
+    points : 3301
+    of which
+        convex             : 83
+        concave            : 0
+        mixed              : 42
+        non-feature        : 3176
+    edges  : 3398
+    of which
+        external edges     : 3350
+        internal edges     : 48
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/Diffuser.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/Diffuser.eMesh"
+Surfaces     : RW.obj
+Output       : RW
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 776916 in 1 region(s)
+Vertices     : 388452
+Bounding Box : (1.24497 -0.4889 0.2406) (1.96496 0.4889 1.08)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 996
+    edges  : 16916
+    of which
+        region edges   : 0
+        external edges : 9473
+        internal edges : 7443
+
+Final Feature set:
+    points : 16425
+    of which
+        convex             : 289
+        concave            : 118
+        mixed              : 589
+        non-feature        : 15429
+    edges  : 16916
+    of which
+        external edges     : 9557
+        internal edges     : 7359
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/RW.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/RW.eMesh"
+Surfaces     : FL_Wheel.obj
+Output       : FL_Wheel
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 616342 in 1 region(s)
+Vertices     : 308173
+Bounding Box : (-0.199416 -0.738633 0.004) (0.199416 -0.510726 0.397321)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 12
+    edges  : 4652
+    of which
+        region edges   : 0
+        external edges : 2773
+        internal edges : 1879
+
+Final Feature set:
+    points : 4646
+    of which
+        convex             : 2
+        concave            : 2
+        mixed              : 8
+        non-feature        : 4634
+    edges  : 4652
+    of which
+        external edges     : 2773
+        internal edges     : 1879
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/FL_Wheel.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/FL_Wheel.eMesh"
+Surfaces     : FR_Wheel.obj
+Output       : FR_Wheel
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 616342 in 1 region(s)
+Vertices     : 308173
+Bounding Box : (-0.199416 0.510726 0.004) (0.199416 0.738633 0.397321)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 12
+    edges  : 4652
+    of which
+        region edges   : 0
+        external edges : 2773
+        internal edges : 1879
+
+Final Feature set:
+    points : 4646
+    of which
+        convex             : 2
+        concave            : 2
+        mixed              : 8
+        non-feature        : 4634
+    edges  : 4652
+    of which
+        external edges     : 2773
+        internal edges     : 1879
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/FR_Wheel.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/FR_Wheel.eMesh"
+Surfaces     : RL_Wheel.obj
+Output       : RL_Wheel
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 613410 in 1 region(s)
+Vertices     : 306707
+Bounding Box : (1.33058 -0.738633 0.004) (1.72942 -0.510726 0.397321)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 12
+    edges  : 4365
+    of which
+        region edges   : 0
+        external edges : 2485
+        internal edges : 1880
+
+Final Feature set:
+    points : 4357
+    of which
+        convex             : 2
+        concave            : 2
+        mixed              : 8
+        non-feature        : 4345
+    edges  : 4365
+    of which
+        external edges     : 2485
+        internal edges     : 1880
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/RL_Wheel.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/RL_Wheel.eMesh"
+Surfaces     : RR_Wheel.obj
+Output       : RR_Wheel
+Load options : offset
+Write options: writeObj=no writeVTK=off
+
+Statistics:
+Triangles    : 612930 in 1 region(s)
+Vertices     : 306467
+Bounding Box : (1.33058 0.510726 0.004942) (1.72942 0.738633 0.397321)
+
+Constructing feature set from included angle 150
+Selecting edges based purely on geometric tests: no
+Removing all non-manifold edges (edges with > 2 connected faces) unless they cross multiple regions
+
+Initial Feature set:
+    points : 13
+    edges  : 4367
+    of which
+        region edges   : 0
+        external edges : 2486
+        internal edges : 1881
+
+Final Feature set:
+    points : 4360
+    of which
+        convex             : 2
+        concave            : 2
+        mixed              : 9
+        non-feature        : 4347
+    edges  : 4367
+    of which
+        external edges     : 2486
+        internal edges     : 1881
+        flat edges         : 0
+        open edges         : 0
+        multiply connected : 0
+
+Writing extendedFeatureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/extendedFeatureEdgeMesh/RR_Wheel.extendedFeatureEdgeMesh"
+
+Writing featureEdgeMesh to "/home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development/constant/triSurface/RR_Wheel.eMesh"
+ExecutionTime = 18.12 s  ClockTime = 18 s
+
+End
+

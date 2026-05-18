@@ -1,0 +1,301 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9a9aeb73-20260127 OPENFOAM=2312 patch=260127 version=2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : decomposePar
+Date   : May 18 2026
+Time   : 13:43:49
+Host   : luca
+PID    : 5286
+I/O    : uncollated
+Case   : /home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+
+
+Decomposing mesh
+
+Create mesh
+
+Calculating distribution of cells
+Decomposition method scotch [12] (region region0)
+
+Finished decomposition in 25.18 s
+
+Calculating original mesh data
+
+Distributing cells to processors
+
+Distributing faces to processors
+
+Distributing points to processors
+
+Constructing processor meshes
+Reading hexRef8 data : cellLevel
+Reading hexRef8 data : pointLevel
+Reading hexRef8 data : level0Edge
+
+Processor 0
+    Number of cells = 1773655
+    Number of points = 1886482
+    Number of faces shared with processor 1 = 11297
+    Number of faces shared with processor 2 = 4578
+    Number of faces shared with processor 3 = 7937
+    Number of faces shared with processor 4 = 2105
+    Number of faces shared with processor 5 = 4822
+    Number of faces shared with processor 6 = 120
+    Number of faces shared with processor 9 = 18
+    Number of faces shared with processor 10 = 17856
+    Number of faces shared with processor 11 = 6278
+    Number of processor patches = 9
+    Number of processor faces = 55011
+    Number of boundary faces = 69319
+
+Processor 1
+    Number of cells = 1769832
+    Number of points = 1890509
+    Number of faces shared with processor 0 = 11297
+    Number of faces shared with processor 2 = 19749
+    Number of faces shared with processor 3 = 1449
+    Number of faces shared with processor 4 = 8381
+    Number of faces shared with processor 5 = 6061
+    Number of processor patches = 5
+    Number of processor faces = 46937
+    Number of boundary faces = 100847
+
+Processor 2
+    Number of cells = 1768042
+    Number of points = 1839100
+    Number of faces shared with processor 0 = 4578
+    Number of faces shared with processor 1 = 19749
+    Number of faces shared with processor 4 = 5705
+    Number of faces shared with processor 5 = 17725
+    Number of faces shared with processor 6 = 188
+    Number of faces shared with processor 8 = 11
+    Number of faces shared with processor 9 = 87
+    Number of faces shared with processor 10 = 72
+    Number of faces shared with processor 11 = 101
+    Number of processor patches = 9
+    Number of processor faces = 48216
+    Number of boundary faces = 17933
+
+Processor 3
+    Number of cells = 1772070
+    Number of points = 1922068
+    Number of faces shared with processor 0 = 7937
+    Number of faces shared with processor 1 = 1449
+    Number of faces shared with processor 4 = 13591
+    Number of faces shared with processor 5 = 14881
+    Number of faces shared with processor 10 = 5221
+    Number of faces shared with processor 11 = 9465
+    Number of processor patches = 6
+    Number of processor faces = 52544
+    Number of boundary faces = 120342
+
+Processor 4
+    Number of cells = 1772665
+    Number of points = 1903400
+    Number of faces shared with processor 0 = 2105
+    Number of faces shared with processor 1 = 8381
+    Number of faces shared with processor 2 = 5705
+    Number of faces shared with processor 3 = 13591
+    Number of faces shared with processor 5 = 13008
+    Number of faces shared with processor 10 = 211
+    Number of processor patches = 6
+    Number of processor faces = 43001
+    Number of boundary faces = 116101
+
+Processor 5
+    Number of cells = 1765007
+    Number of points = 1885562
+    Number of faces shared with processor 0 = 4822
+    Number of faces shared with processor 1 = 6061
+    Number of faces shared with processor 2 = 17725
+    Number of faces shared with processor 3 = 14881
+    Number of faces shared with processor 4 = 13008
+    Number of faces shared with processor 11 = 1627
+    Number of processor patches = 6
+    Number of processor faces = 58124
+    Number of boundary faces = 67599
+
+Processor 6
+    Number of cells = 1794636
+    Number of points = 1971041
+    Number of faces shared with processor 0 = 120
+    Number of faces shared with processor 2 = 188
+    Number of faces shared with processor 7 = 11572
+    Number of faces shared with processor 8 = 12558
+    Number of faces shared with processor 9 = 15235
+    Number of faces shared with processor 11 = 36
+    Number of processor patches = 6
+    Number of processor faces = 39709
+    Number of boundary faces = 110056
+
+Processor 7
+    Number of cells = 1792245
+    Number of points = 2015246
+    Number of faces shared with processor 6 = 11572
+    Number of faces shared with processor 8 = 15790
+    Number of faces shared with processor 9 = 11511
+    Number of faces shared with processor 11 = 1347
+    Number of processor patches = 4
+    Number of processor faces = 40220
+    Number of boundary faces = 155296
+
+Processor 8
+    Number of cells = 1793991
+    Number of points = 1971157
+    Number of faces shared with processor 2 = 11
+    Number of faces shared with processor 6 = 12558
+    Number of faces shared with processor 7 = 15790
+    Number of faces shared with processor 9 = 5251
+    Number of faces shared with processor 10 = 45
+    Number of processor patches = 5
+    Number of processor faces = 33655
+    Number of boundary faces = 120567
+
+Processor 9
+    Number of cells = 1781946
+    Number of points = 1945210
+    Number of faces shared with processor 0 = 18
+    Number of faces shared with processor 2 = 87
+    Number of faces shared with processor 6 = 15235
+    Number of faces shared with processor 7 = 11511
+    Number of faces shared with processor 8 = 5251
+    Number of faces shared with processor 10 = 15309
+    Number of faces shared with processor 11 = 18816
+    Number of processor patches = 7
+    Number of processor faces = 66227
+    Number of boundary faces = 90012
+
+Processor 10
+    Number of cells = 1774943
+    Number of points = 1897232
+    Number of faces shared with processor 0 = 17856
+    Number of faces shared with processor 2 = 72
+    Number of faces shared with processor 3 = 5221
+    Number of faces shared with processor 4 = 211
+    Number of faces shared with processor 8 = 45
+    Number of faces shared with processor 9 = 15309
+    Number of faces shared with processor 11 = 18137
+    Number of processor patches = 7
+    Number of processor faces = 56851
+    Number of boundary faces = 86688
+
+Processor 11
+    Number of cells = 1778788
+    Number of points = 1922442
+    Number of faces shared with processor 0 = 6278
+    Number of faces shared with processor 2 = 101
+    Number of faces shared with processor 3 = 9465
+    Number of faces shared with processor 5 = 1627
+    Number of faces shared with processor 6 = 36
+    Number of faces shared with processor 7 = 1347
+    Number of faces shared with processor 9 = 18816
+    Number of faces shared with processor 10 = 18137
+    Number of processor patches = 8
+    Number of processor faces = 55807
+    Number of boundary faces = 115972
+
+Number of processor faces = 298151
+Max number of cells = 1794636 (0.927049% above average 1.77815e+06)
+Max number of processor patches = 9 (38.4615% above average 6.5)
+Max number of faces between processors = 66227 (33.2754% above average 49691.8)
+
+Time = 0
+--> FOAM Warning : 
+    From void Foam::polyBoundaryMesh::calcGroupIDs() const
+    in file meshes/polyMesh/polyBoundaryMesh/polyBoundaryMesh.C at line 98
+    Removed group 'symmetry' which clashes with patch 1 of the same name.
+
+Processor 0: field transfer
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Processor 1: field transfer
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Processor 2: field transfer
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Processor 3: field transfer
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Processor 4: field transfer
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Processor 5: field transfer
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Processor 6: field transfer
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Processor 7: field transfer
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Processor 8: field transfer
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Processor 9: field transfer
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Processor 10: field transfer
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Processor 11: field transfer
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+
+End
+

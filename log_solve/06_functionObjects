@@ -1,0 +1,168 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9a9aeb73-20260127 OPENFOAM=2312 patch=260127 version=2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : simpleFoam -postProcess -funcs (vorticity wallShearStress yPlus) -latestTime -parallel
+Date   : May 18 2026
+Time   : 19:14:28
+Host   : luca
+PID    : 6379
+I/O    : uncollated
+Case   : /home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development
+nProcs : 12
+Hosts  :
+(
+    (luca 12)
+)
+Pstream initialized with:
+    floatTransfer      : false
+    nProcsSimpleSum    : 0
+    nonBlockingExchange: 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Create mesh for time = 600
+
+
+SIMPLE: convergence criteria
+    field U	 tolerance 1e-07
+    field "p.*"	 tolerance 1e-06
+    field k	 tolerance 1e-06
+    field omega	 tolerance 1e-07
+
+wallShearStress wallShearStress:
+    processing all (14) wall patches
+
+Time = 600
+Reading field p
+
+Reading field U
+
+Reading/calculating face flux field phi
+
+Selecting incompressible transport model Newtonian
+Selecting turbulence model type RAS
+Selecting RAS turbulence model kOmegaSST
+Selecting patchDistMethod meshWave
+kOmegaSSTCoeffs
+{
+    RASModel        kOmegaSST;
+    turbulence      on;
+    printCoeffs     on;
+    alphaK1         0.85;
+    alphaK2         1;
+    alphaOmega1     0.5;
+    alphaOmega2     0.856;
+    gamma1          0.555556;
+    gamma2          0.44;
+    beta1           0.075;
+    beta2           0.0828;
+    betaStar        0.09;
+    a1              1;
+    b1              1;
+    c1              10;
+    F3              false;
+    decayControl    false;
+    kInf            0;
+    omegaInf        0;
+}
+
+No MRF models present
+
+Creating finite volume options from "system/fvOptions"
+
+Selecting finite volume options type explicitPorositySource
+    Source: Radiator
+    - selecting cells using cellZones (Porous_Radiator)
+    - selected 19098 cell(s) with volume 0.000879954
+Porosity region Radiator:
+    selecting model: DarcyForchheimer
+    creating porous zone: Porous_Radiator
+    origin: (0 0 0) e1: (0.997564 0 0.0697565) e2: (0 1 0)
+    local bounds: (0.0414797 0.140952 0.175437)
+
+Selecting finite volume options type explicitPorositySource
+    Source: Battery
+    - selecting cells using cellZones (Porous_Battery)
+    - selected 29760 cell(s) with volume 0.00175087
+Porosity region Battery:
+    selecting model: DarcyForchheimer
+    creating porous zone: Porous_Battery
+    origin: (0 0 0) e1: (0.996567 0 0.082791) e2: (0 1 0)
+    local bounds: (0.568193 0.1545 0.0274283)
+
+Selecting finite volume options type fanMomentumSource
+    Source: Battery_fan1
+    - selecting cells using cellZones (FanDiskBattery1)
+    - selected 1333 cell(s) with volume 7.84555e-05
+    Reading pressure gradient from file
+    Initial pressure gradient = 16136.9
+
+Selecting finite volume options type fanMomentumSource
+    Source: Battery_fan2
+    - selecting cells using cellZones (FanDiskBattery2)
+    - selected 1337 cell(s) with volume 7.8472e-05
+    Reading pressure gradient from file
+    Initial pressure gradient = 16139.2
+
+Selecting finite volume options type fanMomentumSource
+    Source: Radiator_fan
+    - selecting cells using cellZones (FanDisk_Radiator)
+    - selected 8515 cell(s) with volume 0.000401935
+    Reading pressure gradient from file
+    Initial pressure gradient = 5245.56
+
+    functionObjects::vorticity vorticity writing field: vorticity
+wallShearStress wallShearStress write:
+    writing field wallShearStress
+    min/max(ground) = (-7.30269 -4.35429 -0.71544), (8.04326 6.96902 0.515109)
+    min/max(DP_Monocoque) = (-10.9998 -7.65885 -5.97664), (1.46452 1.72352 2.32623)
+    min/max(DP_Monocoque_duct) = (-0.650581 -0.297179 -0.374905), (0.310221 0.266033 0.406551)
+    min/max(DP_Susp) = (-2.97026 -1.25156 -3.01832), (0.738452 1.12916 1.88006)
+    min/max(DP_Upright) = (-2.41627 -2.64548 -1.59251), (2.0187 1.43939 2.16022)
+    min/max(DP_Tyre_Plinth_FR) = (-0.999639 -0.524227 -0.490969), (0.242249 0.436772 0.447959)
+    min/max(DP_Tyre_Plinth_Rear) = (-1.05002 -0.703426 -1.81244), (0.21695 0.702002 3.11222)
+    min/max(DP_Undertray) = (-25.2615 -3.13803 -22.0859), (0.496484 38.8396 2.66192)
+    min/max(DP_FW) = (-10.4176 -3.46649 -8.92997), (1.40336 4.66232 7.13468)
+    min/max(DP_RW) = (-3.04971 -1.78188 -7.44262), (1.3717 1.10111 2.22046)
+    min/max(DP_Diffuser) = (-1.44924 -2.83481 -2.41424), (0.279811 0.787958 1.06552)
+    min/max(DP_FR_Wheel) = (-2.75179 -2.36805 -2.49246), (3.73252 5.16915 0.991487)
+    min/max(DP_RR_Wheel) = (-4.7246 -3.40029 -3.99849), (5.91161 9.80146 1.98055)
+    min/max(DP_RadiatorDuct) = (-7.25643 -2.91671 -7.319), (0.78519 1.10294 1.11969)
+yPlus yPlus write:
+    writing field yPlus
+    patch ground y+ : min = 0.534665, max = 1874.99, average = 51.8133
+    patch DP_Monocoque y+ : min = 0.188551, max = 379.164, average = 24.1092
+    patch DP_Monocoque_duct y+ : min = 0.0775139, max = 185.445, average = 4.66825
+    patch DP_Susp y+ : min = 1.31204, max = 363.233, average = 36.1539
+    patch DP_Upright y+ : min = 0.657272, max = 405.806, average = 19.0827
+    patch DP_Tyre_Plinth_FR y+ : min = 0.0130086, max = 12.3244, average = 1.42474
+    patch DP_Tyre_Plinth_Rear y+ : min = 0.00352157, max = 15.1803, average = 1.43508
+    patch DP_Undertray y+ : min = 1.23358, max = 418.431, average = 29.3069
+    patch DP_FW y+ : min = 0.26122, max = 142.368, average = 24.8199
+    patch DP_RW y+ : min = 1.02988, max = 367.62, average = 26.0893
+    patch DP_Diffuser y+ : min = 0.284501, max = 328.424, average = 23.9131
+    patch DP_FR_Wheel y+ : min = 1.45964, max = 222.756, average = 14.6055
+    patch DP_RR_Wheel y+ : min = 1.95405, max = 223.198, average = 17.3037
+    patch DP_RadiatorDuct y+ : min = 1.91254, max = 392.271, average = 24.3825
+
+End
+
+Finalising parallel run

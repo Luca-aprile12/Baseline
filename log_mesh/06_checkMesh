@@ -1,0 +1,182 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9a9aeb73-20260127 OPENFOAM=2312 patch=260127 version=2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : checkMesh -allTopology -allGeometry -parallel
+Date   : May 18 2026
+Time   : 13:42:41
+Host   : luca
+PID    : 5232
+I/O    : uncollated
+Case   : /home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-Development
+nProcs : 12
+Hosts  :
+(
+    (luca 12)
+)
+Pstream initialized with:
+    floatTransfer      : false
+    nProcsSimpleSum    : 0
+    nonBlockingExchange: 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Create mesh for time = 0
+
+Check mesh...
+    Enabling all (cell, face, edge, point) topology checks.
+    Enabling all geometry checks.
+
+Time = 0
+
+Mesh stats 
+    points:           23039069
+    faces:            65651707
+    internal faces:   63904359
+    cells:            21337820
+    faces per cell:   6.07166
+    boundary patches: 19 (23 28)
+    point zones:      1
+    face zones:       5
+    cell zones:       5
+
+Overall number of cells of each type:
+    hexahedra:     20201249
+    prisms:        159422
+    wedges:        21
+    pyramids:      0
+    tet wedges:    1242
+    tetrahedra:    21
+    polyhedra:     975865
+    Breakdown of polyhedra by number of faces:
+        faces   number of cells
+            4   55571
+            5   44840
+            6   99990
+            7   366806
+            8   85618
+            9   230603
+           10   2417
+           11   533
+           12   67780
+           13   8
+           14   15
+           15   20725
+           18   958
+           21   1
+
+Checking topology...
+    Boundary definition OK.
+    Cell to face addressing OK.
+    Point usage OK.
+    Upper triangular ordering OK.
+    Face vertices OK.
+    Topological cell zip-up check OK.
+  <<Number of faces with non-consecutive shared points: 9. This might indicate a problem.
+  <<Writing 18 faces with non-standard edge connectivity to set edgeFaces
+  <<Writing 140 cells with two non-boundary faces to set twoInternalFacesCells
+    Number of regions: 1 (OK).
+
+Checking patch topology for multiply connected surfaces...
+                   Patch    Faces   Points  Surface topology  Bounding box
+                    side     5300     5454  ok (non-closed singly connected) (-35 50 -1.38778e-16) (65 50 50)
+                symmetry   101580   106071  ok (non-closed singly connected) (-35 0 -2.22045e-16) (65 0 50)
+                   inlet     2650     2754  ok (non-closed singly connected) (-35 0 -1.38778e-16) (-35 50 50)
+                  outlet     2650     2754  ok (non-closed singly connected) (65 0 -1.38778e-16) (65 50 50)
+                  ground   120776   125624  ok (non-closed singly connected) (-35 0 -2.77556e-16) (65 50 2.77556e-17)
+                     top     5000     5151  ok (non-closed singly connected) (-35 0 50) (65 50 50)
+            DP_Monocoque   186153   202258  ok (non-closed singly connected) (-0.911994 0 0.0343217) (1.89724 0.400002 1.0363)
+       DP_Monocoque_duct    18781    19271  ok (non-closed singly connected) (0.985 0 0.154511) (1.71976 0.226687 0.273603)
+                 DP_Susp    17209    20834  ok (non-closed singly connected) (-0.176347 0.124396 0.0919521) (1.66274 0.605578 0.562883)
+              DP_Upright    11797    12742  ok (non-closed singly connected) (-0.176306 0.469781 0.0917409) (1.625 0.625542 0.285902)
+       DP_Tyre_Plinth_FR    10344    13424  ok (non-closed singly connected) (-0.0507296 0.528305 0) (0.0507296 0.71161 0.00524391)
+     DP_Tyre_Plinth_Rear    10408    13527  ok (non-closed singly connected) (1.47939 0.528361 0) (1.58067 0.711555 0.00521369)
+            DP_Undertray   109037   115733  ok (non-closed singly connected) (0.116039 0.148633 0.0348999) (1.48 0.715207 0.392604)
+                   DP_FW   332647   354870  ok (non-closed singly connected) (-0.88555 0 0.0548884) (-0.30285 0.791852 0.374773)
+                   DP_RW   124674   128599  ok (non-closed singly connected) (1.24498 0 0.240993) (1.96496 0.4889 1.08)
+             DP_Diffuser    10661    11381  ok (non-closed singly connected) (1.71081 0 0.0349224) (1.953 0.269799 0.152345)
+             DP_FR_Wheel    44414    49943  ok (non-closed singly connected) (-0.19939 0.510755 0.00465203) (0.19939 0.738633 0.397319)
+             DP_RR_Wheel    44244    49729  ok (non-closed singly connected) (1.33061 0.510755 0.00466151) (1.72939 0.738633 0.397312)
+         DP_RadiatorDuct    12407    13392  ok (non-closed singly connected) (1.67486 0.234451 0.073332) (1.88344 0.379969 0.290585)
+                    ".*"  1170732  1241559      ok (closed singly connected) (-35 0 -2.77556e-16) (65 50 50)
+
+
+Checking faceZone topology for multiply connected surfaces...
+                FaceZone    Faces   Points                  Surface topology Bounding box
+          Porous_Battery      572      678  ok (non-closed singly connected) (1.0972 0 0.193357) (1.6638 0.1545 0.252896)
+         Porous_Radiator     3751     3935  ok (non-closed singly connected) (1.67664 0.235911 0.0868078) (1.72992 0.376849 0.264202)
+    FanDisk_Radiator_faceZone     1821     1962  ok (non-closed singly connected) (1.7842 0.249574 0.170225) (1.88057 0.363856 0.286334)
+    FanDiskBattery1_faceZone      398      448  ok (non-closed singly connected) (1.68729 0.0100114 0.212203) (1.71976 0.0699179 0.273603)
+    FanDiskBattery2_faceZone      398      451  ok (non-closed singly connected) (1.68729 0.0900008 0.212176) (1.71976 0.149908 0.273596)
+
+Checking basic cellZone addressing...
+                CellZone        Cells       Points       VolumeBoundingBox
+         Porous_Battery        29760        36322   0.00175087 (1.0972 0 0.193357) (1.6638 0.1545 0.252896)
+        Porous_Radiator        19098        22120  0.000879954 (1.67664 0.235911 0.0868078) (1.72992 0.376863 0.264202)
+       FanDisk_Radiator         8515        10646  0.000401935 (1.7842 0.249574 0.170225) (1.88057 0.363857 0.286334)
+        FanDiskBattery1         1333         1658  7.84555e-05 (1.68729 0.009957 0.212059) (1.71976 0.0699619 0.273603)
+        FanDiskBattery2         1337         1663   7.8472e-05 (1.68729 0.089957 0.212064) (1.71976 0.149962 0.273596)
+
+Checking basic pointZone addressing...
+               PointZone  PointsBoundingBox
+            frozenPoints       0(1e+150 1e+150 1e+150) (-1e+150 -1e+150 -1e+150)
+
+Checking geometry...
+    Overall domain bounding box (-35 0 -2.77556e-16) (65 50 50)
+    Mesh has 3 geometric (non-empty/wedge) directions (1 1 1)
+    Mesh has 3 solution (non-empty) directions (1 1 1)
+    Boundary openness (-2.24734e-17 5.23531e-15 8.58501e-17) OK.
+    Max cell openness = 6.88099e-16 OK.
+    Max aspect ratio = 28.066 OK.
+    Minimum face area = 1.30242e-09. Maximum face area = 1.16254.  Face area magnitudes OK.
+    Min volume = 1.5759e-12. Max volume = 1.11663.  Total volume = 250000.  Cell volumes OK.
+    Mesh non-orthogonality Max: 71.2064 average: 8.9346
+   *Number of severely non-orthogonal (> 70 degrees) faces: 10.
+    Non-orthogonality check OK.
+  <<Writing 10 non-orthogonal faces to set nonOrthoFaces
+    Face pyramids OK.
+ ***Max skewness = 9.95363, 9 highly skew faces detected which may impair the quality of the results
+  <<Writing 9 skew faces to set skewFaces
+    Coupled point location match (average 0) OK.
+ ***Error in face tets: 19961 faces with low quality or negative volume decomposition tets.
+  <<Writing 19537 faces with low quality or negative volume decomposition tets to set lowQualityTetFaces
+   *Edges too small, min/max edge length = 3.17102e-06 1.17405, number too small: 26116
+  <<Writing 26116 points on short edges to set shortEdges
+   *There are 44537 faces with concave angles between consecutive edges. Max concave angle = 79.9884 degrees.
+  <<Writing 44537 faces with concave angles to set concaveFaces
+    Face flatness (1 = flat, 0 = butterfly) : min = 0.231722  average = 0.999607
+   *There are 3778 faces with ratio between projected and actual area < 0.8
+    Minimum ratio (minimum flatness, maximum warpage) = 0.231722
+  <<Writing 3778 warped faces to set warpedFaces
+    Cell determinant (wellposedness) : minimum: 0 average: 1.07478
+ ***Cells with small determinant (< 0.001) found, number of cells: 944
+  <<Writing 944 under-determined cells to set underdeterminedCells
+ ***Concave cells (using face planes) found, number of cells: 332140
+  <<Writing 332140 concave cells to set concaveCells
+    Face interpolation weight : minimum: 0.0504685 average: 0.481478
+    Face interpolation weight check OK.
+    Face volume ratio : minimum: 0.0102717 average: 0.916906
+    Face volume ratio check OK.
+
+Failed 4 mesh checks.
+
+End
+
+Finalising parallel run

@@ -1,0 +1,276 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|   \\  /    A nd           | Web:      www.OpenFOAM.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       IOobject;
+    location    "0";
+    object      initialConditions;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// MODIFICHE v2 (2026-05-14) — fix dopo il fallimento dei layer in v1:
+//  -> nLayers ridotti su tutto: il "matching ideale col bulk" v1 era 6 layer
+//     sulle ruote (= 22 mm di layer total), ma la distanza medial-axis su
+//     ruote/plinth/upright/ducts è 5-15 mm. Snappy scartava i layer in massa.
+//     Ora N=4 ovunque (tranne FW e Plinth a 3, perché bulk piccolo).
+//  -> nSmoothThickness rimesso a 10 (baseline value).
+//
+// MODIFICHE rispetto alla baseline ORIGINALE (mantengo dalle v1):
+//  1) Dist sequence per superfici "piccole" estesa a 7 shell (8->7->6->5->4->3->2)
+//  2) Dist Mono estesa a 4 shell
+//  3) firstLayerThickness per zona ricalcolati per y+ ~ 40-50
+//  4) ER uniformati a 1.2 (FW a 1.15)
+//  5) Tyre_Plinth_RefLvl da (11 11) a (9 9) - era retaggio
+//  6) NUOVI box 12/13/14 a lvl 4/3/2 attorno alla macchina
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+np      	      12;
+
+
+//for SIMPLE
+iterations           600;
+writeStep            600;
+
+turbModel            kOmegaSST;
+
+flowVelocity         (16 0 0);
+pressure             0;
+turbulentKE          0.085;
+turbulentOmega       1.78;
+
+
+rho                  1.225;
+lift                 (0 0 1);
+drag                 (1 0 0);
+CR                   (0 0.765 0);	// (1.08 0 0.145)
+pitch                (0 1 0);
+magU                 16;
+wb                   1.53;
+A                    1;
+
+
+FLCenter           (0 -0.6225613 0.1981985);
+FLaxis                 (0 -0.9998476952 0.0174524064);		// camber -1
+FLomega                 80.2342;
+
+FRCenter           (0 0.6225613 0.1981985);
+FRaxis                 (0 0.9998476952 0.0174524064);
+FRomega                 -80.2342;
+
+RLCenter           (1.53 -0.6225613 0.1981985);
+RLaxis                 (0 -0.9998476952 0.0174524064);       	// camber -1
+RLomega                80.2342;
+
+RRCenter           (1.53 0.6225613 0.1981985);
+RRaxis                 (0 0.9998476952 0.0174524064);
+RRomega                 -80.2342;
+
+
+// ============= FOR snappyHexMesh ====================
+inclAngle		150;
+
+// ===== Dist sequence per superfici "piccole" - 7 shell consecutive
+dist1 			0.04;   ref1 			8;
+dist2			0.08;   ref2			7;
+dist3 			0.16;   ref3 			6;
+dist4 			0.32;   ref4			5;
+dist5 			0.60;   ref5 			4;
+dist6 			1.10;   ref6 			3;
+dist7 			2.00;   ref7			2;
+
+
+// ===== Dist Monocoque - 4 shell (era 3)
+dist1Mono		0.04;  ref1Mono		8;
+dist2Mono 		0.08;  ref2Mono 		7;
+dist3Mono 		0.16;  ref3Mono		6;
+dist4Mono		0.32;  ref4Mono		5;
+
+// ===== Dist Monocoque duct
+dist1Mono_duct		0.05;  ref1Mono_duct		8;
+dist2Mono_duct 		0.10;  ref2Mono_duct 		7;
+dist3Mono_duct 		0.20;  ref3Mono_duct		6;
+
+
+// ===== BOX CASE DISTANCE =====
+min1                   (-0.2 0.45 0);
+max1                   (0.4 1.0 0.4);
+lvl1                   7;
+
+min2                   (1.3 0.45 0);
+max2                   (2.2 1.0 0.4);
+lvl2                   4;
+
+min3                  (-6 0 0);
+max3                  (20 3 6);
+lvl3                  1;
+
+min4                  (-1.2 0 0);
+max4                  (2.21 1.10 0.9);
+lvl4                  5;
+
+min5                  (1.5 0 0);
+max5                  (4.5 1.8 2);
+lvl5                  4;
+
+min6                  (1.5 0 0);
+max6                  (8 2 2.3);
+lvl6                  3;
+
+min7               	(1.5 0 0);
+max7                	(15 2.5 4);
+lvl7                	2;
+
+min8              	(1.58 0 0.05);
+max8                	(1.98 0.15 0.3);
+lvl8                	7;
+
+min9			(1.7789154 0.3168036 0.1985971);
+max9			(2.2120933 0.3168036 0.4483109);
+radius9			0.1;
+lvl9			7;
+
+min10              	(-1.15 0 0);
+max10               	(2.8 1.15 0.55);
+lvl10                	7;
+
+min11              	(2.2 0 0);
+max11               	(4.5 1.5 1.5);
+lvl11                	5;
+
+// ===== NUOVI box di transizione attorno alla macchina (v1 + v2 conserva)
+min12                  (-2.5 0 0);
+max12                  (3.0 1.8 1.6);
+lvl12                  4;
+
+min13                  (-3.5 0 0);
+max13                  (4.0 2.4 2.4);
+lvl13                  3;
+
+min14                  (-5.0 0 0);
+max14                  (6.0 3.0 3.2);
+lvl14                  2;
+
+
+// ===== Refinement levels superfici =====
+Mono_RefLvl     	 (8 8);
+Mono_feature       		8;
+
+Susp_RefLvl      	(8 8);
+Susp_feature       		8;
+
+Upright_RefLvl     	(8 8);
+Upright_feature       		8;
+
+UT_RefLvl        	(8 8);
+UT_feature       		8;
+
+UB_RefLvl       	(8 8);
+UB_feature       		8;
+
+FW_RefLvl        	(9 9);
+FW_feature       		9;
+
+RW_RefLvl        	(8 8);
+RW_feature      		8;
+
+Wheels_RefLvl    	(8 8);
+Wheels_feature       		8;
+
+// PLINTH ridotto da 11 a 9 (retaggio rimosso)
+Tyre_Plinth_RefLvl    	(9 9);
+Tyre_Plinth_feature       	9;
+
+Fan_RefLvl    		(8 8);
+Fan_feature	      		8;
+
+Porous_RefLvl    	(8 8);
+Porous_feature	      		8;
+
+
+// ===== Layer addition: parametri globali (v2: RIPRISTINATI a valori baseline)
+featureAngle	           150;
+slipFeatureAngle            75;
+maxThicknessToMedialRatio   1.2;   // v2: ripristinato (v1 era 0.8 = killava i layer)
+minMedialAxisAngle         160;
+maxFaceThicknessRatio        3;
+nSmoothNormals               8;
+nSmoothSurfaceNormals        8;
+nSmoothThickness            10;   // v2: ripristinato baseline
+nRelaxIter                  10;
+
+
+// ===== nLayers per zona (v2: RIDOTTI per consentire layer extrusion in zone strette)
+//      Vincolo del medial axis batte il matching col bulk. Meglio 4 layer
+//      che si formano che 6 layer che falliscono.
+
+Mono_nLayers        4;
+Susp_nLayers        4;
+Upright_nLayers     3;   // v4: ridotto da 4 -> total layer 4.37 mm
+                         //     (vs 6.44 mm v3) entra nello spazio medial 10-15mm
+                         //     Upright<->Wheel. Coverage atteso ~85% (era 71.9%).
+UT_nLayers          4;
+UB_nLayers          4;
+FW_nLayers          3;
+RW_nLayers          4;
+ground_nLayers      3;
+Wheels_nLayers      4;
+plinth_nLayers      0;   // v4: ZERO layer. I plinth NON si possono coprire,
+                         //     anche il baseline aveva 3-10% coverage.
+                         //     y+ sui plinth sara' alto (~1000) ma e' zona
+                         //     piccolissima (1300 facce su 17M celle).
+                         //     Vedi snappyHexMeshDict v4: la voce DP_Tyre_Plinth_*
+                         //     nel block `layers { ... }` ha nSurfaceLayers 0.
+
+RadDuct_nLayers     3;   // v4: NUOVO parametro. Prima il RadDuct usava
+                         //     $Mono_nLayers (=4) ma con firstLayer 2mm
+                         //     il total era 10.7mm in un duct largo 145mm.
+                         //     Riduco a 3 layer di firstLayer 1.5mm (vedi sotto).
+
+
+// ===== Expansion ratios (v2: come v1, uniformi a 1.2 / FW a 1.15)
+expansionRatio                  1.2;
+expansionRatio_FW               1.15;
+expansionRatio_mono             1.2;
+expansionRatio_wheels           1.2;
+expansionRatio_ground           1.2;
+expansionRatio_plinth           1.15;  // non usato in v4 (plinth = 0 layer)
+expansionRatio_RadDuct          1.15;  // v4: NUOVO
+expansionRatio_susp             1.2;
+expansionRatio_UT               1.2;
+expansionRatio_RW               1.2;
+expansionRatio_diff             1.2;
+
+
+// ===== First layer thickness (m) — invariati da v1
+firstLayerThickness	            0.002;
+firstLayerThickness_mono	    0.002;
+firstLayerThickness_wheels	    0.0015;
+firstLayerThickness_plinth	    0.0006;   // v4: non usato piu' (plinth = 0 layer)
+
+firstLayerThickness_RadDuct        0.0015;        // v4: NUOVO. Era usato 0.002 (mono).
+                                                  // Riduco a 1.5mm: 3 layer ER 1.15 = 5.20 mm
+                                                  // total su parete del duct (= 7% bloccaggio).
+firstLayerThickness_susp       	    0.0012;
+firstLayerThickness_UT              0.002;
+firstLayerThickness_FW              0.0015;
+firstLayerThickness_RW              0.0018;
+firstLayerThickness_diff            0.0018;
+firstLayerThickness_ground          0.25;
+
+
+relativeSizes false;
+
+
+// =========== FOR nearWallFields FUNCTION =============
+U_near_d             0.001;
+
+// =========== FOR isoSurfaces FUNCTION =============
+Q_isoSurface	10000;

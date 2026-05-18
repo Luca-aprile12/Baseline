@@ -1,0 +1,124 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9a9aeb73-20260127 OPENFOAM=2312 patch=260127 version=2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : patchSummary
+Date   : May 14 2026
+Time   : 16:45:06
+Host   : luca
+PID    : 13998
+I/O    : uncollated
+Case   : /home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-main
+nProcs : 1
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Create mesh for time = 0
+
+Time = 0
+
+Reading fields:
+    volScalarField (k nSurfaceLayers nut omega p thickness thicknessFraction)
+    volVectorField (U--> FOAM Warning : 
+    From void Foam::polyBoundaryMesh::calcGroupIDs() const
+    in file meshes/polyMesh/polyBoundaryMesh/polyBoundaryMesh.C at line 98
+    Removed group 'symmetry' which clashes with patch 1 of the same name.
+)
+
+group	: symmetryPlane
+    scalar		k		symmetryPlane
+    scalar		nSurfaceLayers		symmetryPlane
+    scalar		nut		symmetryPlane
+    scalar		omega		symmetryPlane
+    scalar		p		symmetryPlane
+    scalar		thickness		symmetryPlane
+    scalar		thicknessFraction		symmetryPlane
+    vector		U		symmetryPlane
+
+symmetry	: symmetry
+    scalar		k		symmetry
+    scalar		nSurfaceLayers		symmetry
+    scalar		nut		symmetry
+    scalar		omega		symmetry
+    scalar		p		symmetry
+    scalar		thickness		symmetry
+    scalar		thicknessFraction		symmetry
+    vector		U		symmetry
+
+patch	: inlet
+    scalar		k		fixedValue
+    scalar		nSurfaceLayers		fixedValue
+    scalar		nut		calculated
+    scalar		omega		fixedValue
+    scalar		p		zeroGradient
+    scalar		thickness		fixedValue
+    scalar		thicknessFraction		fixedValue
+    vector		U		fixedValue
+
+patch	: outlet
+    scalar		k		inletOutlet
+    scalar		nSurfaceLayers		fixedValue
+    scalar		nut		calculated
+    scalar		omega		inletOutlet
+    scalar		p		fixedValue
+    scalar		thickness		fixedValue
+    scalar		thicknessFraction		fixedValue
+    vector		U		inletOutlet
+
+wall	: ground
+    scalar		k		generic
+    scalar		nSurfaceLayers		fixedValue
+    scalar		nut		generic
+    scalar		omega		generic
+    scalar		p		zeroGradient
+    scalar		thickness		fixedValue
+    scalar		thicknessFraction		fixedValue
+    vector		U		translatingWallVelocity
+
+group	: DP_Group
+    scalar		k		generic
+    scalar		nSurfaceLayers		fixedValue
+    scalar		nut		generic
+    scalar		omega		generic
+    scalar		p		zeroGradient
+    scalar		thickness		fixedValue
+    scalar		thicknessFraction		fixedValue
+    vector		U		fixedValue
+
+group	: DP_Tyre_Plinth
+    scalar		k		generic
+    scalar		nSurfaceLayers		fixedValue
+    scalar		nut		generic
+    scalar		omega		generic
+    scalar		p		zeroGradient
+    scalar		thickness		fixedValue
+    scalar		thicknessFraction		fixedValue
+    vector		U		slip
+
+wall	: DP_FR_Wheel
+wall	: DP_RR_Wheel
+    scalar		k		generic
+    scalar		nSurfaceLayers		fixedValue
+    scalar		nut		generic
+    scalar		omega		generic
+    scalar		p		zeroGradient
+    scalar		thickness		fixedValue
+    scalar		thicknessFraction		fixedValue
+    vector		U		rotatingWallVelocity
+
+End
+

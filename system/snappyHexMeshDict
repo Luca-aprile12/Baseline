@@ -1,0 +1,875 @@
+/*--------------------------------*- C++ -*----------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  v2312                                 |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+FoamFile
+{
+    version     2.0;
+    format      ascii;
+    class       dictionary;
+    object      snappyHexMeshDict;
+}
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+//
+// MODIFICHE v4 (2026-05-14): ottimizzazioni post-feedback Luca su v3:
+//  - DP_Tyre_Plinth_*: nSurfaceLayers 0 (zero layer, sono inacchiappabili)
+//  - DP_RadiatorDuct: usa $RadDuct_nLayers + $firstLayerThickness_RadDuct
+//    (3 layer, 1.5mm) invece di 4 layer da 2mm che intasavano il duct
+//  - minThickness 0.0001 -> 0.00003 (30 micron): permissivo con layer compressi
+//    ma scarta i puntiformi. Compromesso intermedio fra baseline (0.1um) e v3.
+//  - nSmoothPatch 3 -> 5 (smoothing post-snap)
+//  - nFeatureSnapIter 20 -> 30 (piu' tentativi feature snap)
+//  - tolerance 2.0 -> 1.5 (snap piu' selettivo)
+//
+// MODIFICHE v2/v3 mantenute:
+//  - Layer params baseline (maxThicknessToMedialRatio 1.2, nGrow 0, nBufferCellsNoExtrude 0)
+//  - 3 nuovi searchableBox (12, 13, 14) a lvl 4/3/2
+//  - ($dist7 $ref7) nelle refinementRegions
+//  - ($dist4Mono $ref4Mono) per Monocoque/Susp/Upright/RadiatorDuct
+//  - Bugfix DP_RW: firstLayerThickness_RW -> firstLayerThickness
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+
+#include "../initialConditions";
+
+castellatedMesh true;
+snap            true;
+addLayers       true;
+
+
+geometry
+{
+    Monocoque.obj
+    {
+        type triSurfaceMesh;
+        name DP_Monocoque;
+    }
+    Monocoque_duct.obj
+    {
+        type triSurfaceMesh;
+        name DP_Monocoque_duct;
+    }
+    Susp.obj
+    {
+        type triSurfaceMesh;
+        name DP_Susp;
+    }
+    Upright.obj
+    {
+        type triSurfaceMesh;
+        name DP_Upright;
+    }
+    Tyre_Plinth_FR.obj
+    {
+        type triSurfaceMesh;
+        name DP_Tyre_Plinth_FR;
+    }
+    Tyre_Plinth_FL.obj
+    {
+        type triSurfaceMesh;
+        name DP_Tyre_Plinth_FL;
+    }
+    Tyre_Plinth_Rear.obj
+    {
+        type triSurfaceMesh;
+        name DP_Tyre_Plinth_Rear;
+    }
+    Undertray.obj
+    {
+        type triSurfaceMesh;
+        name DP_Undertray;
+    }
+    FW.obj
+    {
+        type triSurfaceMesh;
+        name DP_FW;
+    }
+    RW.obj
+    {
+        type triSurfaceMesh;
+        name DP_RW;
+    }
+
+    Diffuser.obj
+    {
+        type triSurfaceMesh;
+        name DP_Diffuser;
+    }
+
+    FL_Wheel.obj
+    {
+        type triSurfaceMesh;
+        name DP_FL_Wheel;
+    }
+    FR_Wheel.obj
+    {
+        type triSurfaceMesh;
+        name DP_FR_Wheel;
+    }
+    RL_Wheel.obj
+    {
+        type triSurfaceMesh;
+        name DP_RL_Wheel;
+    }
+    RR_Wheel.obj
+    {
+        type triSurfaceMesh;
+        name DP_RR_Wheel;
+    }
+    RadiatorDuct.obj
+    {
+        type triSurfaceMesh;
+        name DP_RadiatorDuct;
+    }
+
+//POROUS
+    Porous_Battery.obj
+    {
+    	type triSurfaceMesh;
+    	name Porous_Battery;
+    }
+
+    Porous_Radiator.obj
+    {
+    	type triSurfaceMesh;
+    	name Porous_Radiator;
+    }
+
+    //========== FAN
+    FanDisk_Radiator.obj
+    {
+    	type triSurfaceMesh;
+    	name FanDisk_Radiator;
+    }
+    FanDiskBattery1.obj
+    {
+    	type triSurfaceMesh;
+    	name FanDiskBattery1;
+    }
+    FanDiskBattery2.obj
+    {
+    	type triSurfaceMesh;
+    	name FanDiskBattery2;
+    }
+
+    refinementBox
+    {
+        type searchableBox;
+        min $min1;
+        max $max1;
+    }
+
+    refinementBox2
+    {
+        type searchableBox;
+        min $min2;
+        max $max2;
+    }
+
+    refinementBox3
+    {
+        type searchableBox;
+        min $min3;
+        max $max3;
+    }
+
+    refinementBox4
+    {
+        type searchableBox;
+        min $min4;
+        max $max4;
+    }
+    refinementBox5
+    {
+        type searchableBox;
+        min $min5;
+        max $max5;
+    }
+    refinementBox6
+    {
+        type searchableBox;
+        min $min6;
+        max $max6;
+    }
+    refinementBox7
+    {
+        type searchableBox;
+        min $min7;
+        max $max7;
+    }
+    refinementBox8
+    {
+        type searchableBox;
+        min $min8;
+        max $max8;
+    }
+    refinementBox9
+    {
+        type searchableCylinder;
+        point1 $min9;
+        point2 $max9;
+        radius $radius9;
+    }
+    refinementBox10
+    {
+        type searchableBox;
+        min $min10;
+        max $max10;
+    }
+    refinementBox11
+    {
+        type searchableBox;
+        min $min11;
+        max $max11;
+    }
+
+    // ===== NUOVI BOX DI TRANSIZIONE attorno alla macchina =====
+    refinementBox12     // wrap car lvl 4
+    {
+        type searchableBox;
+        min $min12;
+        max $max12;
+    }
+    refinementBox13     // wrap car lvl 3
+    {
+        type searchableBox;
+        min $min13;
+        max $max13;
+    }
+    refinementBox14     // wrap car lvl 2
+    {
+        type searchableBox;
+        min $min14;
+        max $max14;
+    }
+
+}
+
+
+
+// Settings for the castellatedMesh generation.
+castellatedMeshControls
+{
+    maxLocalCells 250000000;
+    maxGlobalCells 250000000;
+    minRefinementCells 0;
+    maxLoadUnbalance 0.05;
+    nCellsBetweenLevels 4;
+
+    // Explicit feature edge refinement
+    features
+    (
+        {
+            file "Monocoque.eMesh";
+            level $Mono_feature;
+        }
+        {
+            file "Monocoque_duct.eMesh";
+            level $Mono_feature;
+        }
+        {
+            file "Susp.eMesh";
+            level $Susp_feature;
+        }
+        {
+            file "Upright.eMesh";
+            level $Upright_feature;
+        }
+        {
+            file "Tyre_Plinth_FR.eMesh";
+            level $Tyre_Plinth_feature;
+        }
+        {
+            file "Tyre_Plinth_FL.eMesh";
+            level $Tyre_Plinth_feature;
+        }
+        {
+            file "Tyre_Plinth_Rear.eMesh";
+            level $Tyre_Plinth_feature;
+        }
+        {
+            file "Undertray.eMesh";
+            level $UT_feature;
+        }
+        {
+            file "FW.eMesh";
+            level $FW_feature;
+        }
+        {
+            file "RW.eMesh";
+            level $RW_feature;
+        }
+
+        {
+            file "Diffuser.eMesh";
+            level $UB_feature;
+        }
+        {
+            file "FL_Wheel.eMesh";
+            level $Wheels_feature;
+        }
+        {
+            file "FR_Wheel.eMesh";
+            level $Wheels_feature;
+        }
+        {
+            file "RL_Wheel.eMesh";
+            level $Wheels_feature;
+        }
+        {
+            file "RR_Wheel.eMesh";
+            level $Wheels_feature;
+        }
+        {
+            file "RadiatorDuct.eMesh";
+            level $Mono_feature;
+        }
+
+    );
+
+
+    // Surface based refinement
+    refinementSurfaces
+    {
+        DP_Monocoque{
+            level $Mono_RefLvl;
+            patchInfo{
+                type wall;
+                inGroups (DP_Group);
+            }
+        }
+        DP_Monocoque_duct{
+            level $Mono_RefLvl;
+            patchInfo{
+                type wall;
+                inGroups (DP_Group);
+            }
+        }
+        DP_Susp{
+            level $Susp_RefLvl;
+            patchInfo{
+                type wall;
+                inGroups (DP_Group);
+            }
+        }
+        DP_Upright{
+            level $Upright_RefLvl;
+            patchInfo{
+                type wall;
+                inGroups (DP_Group);
+            }
+        }
+
+        DP_Tyre_Plinth_FR{
+            level $Tyre_Plinth_RefLvl;
+            patchInfo{
+                type wall;
+                inGroups (DP_Tyre_Plinth);
+            }
+        }
+        DP_Tyre_Plinth_FL{
+            level $Tyre_Plinth_RefLvl;
+            patchInfo{
+                type wall;
+                inGroups (DP_Tyre_Plinth);
+            }
+        }
+        DP_Tyre_Plinth_Rear{
+            level $Tyre_Plinth_RefLvl;
+            patchInfo{
+                type wall;
+                inGroups (DP_Tyre_Plinth);
+            }
+        }
+        DP_Undertray{
+            level $UT_RefLvl;
+            patchInfo{
+                type wall;
+                inGroups (DP_Group);
+            }
+        }
+
+        DP_FW{
+            level $FW_RefLvl;
+            patchInfo{
+                type wall;
+                inGroups (DP_Group);
+            }
+        }
+        DP_RW{
+            level $RW_RefLvl;
+            patchInfo{
+                type wall;
+                inGroups (DP_Group);
+            }
+        }
+
+
+        DP_Diffuser{
+            level $UB_RefLvl;
+            patchInfo{
+                type wall;
+                inGroups (DP_Group);
+            }
+        }
+        DP_FL_Wheel{
+            level $Wheels_RefLvl;
+            patchInfo{
+                type wall;
+            }
+        }
+        DP_FR_Wheel{
+            level $Wheels_RefLvl;
+            patchInfo{
+                type wall;
+            }
+        }
+        DP_RL_Wheel{
+            level $Wheels_RefLvl;
+            patchInfo{
+                type wall;
+            }
+        }
+        DP_RR_Wheel{
+            level $Wheels_RefLvl;
+            patchInfo{
+                type wall;
+            }
+        }
+
+        DP_RadiatorDuct{
+            level $Mono_RefLvl;
+            patchInfo{
+                type wall;
+                inGroups (DP_Group);
+            }
+        }
+
+        Porous_Battery{
+            level $Porous_RefLvl;
+            faceZone Porous_Battery;
+            cellZone Porous_Battery;
+            cellZoneInside inside;
+        }
+        Porous_Radiator{
+            level $Porous_RefLvl;
+            faceZone Porous_Radiator;
+            cellZone Porous_Radiator;
+            cellZoneInside inside;
+        }
+        FanDisk_Radiator{
+            level $Fan_RefLvl;
+            faceZone FanDisk_Radiator_faceZone;
+            cellZone FanDisk_Radiator;
+            cellZoneInside inside;
+        }
+        FanDiskBattery1{
+            level $Fan_RefLvl;
+            faceZone FanDiskBattery1_faceZone;
+            cellZone FanDiskBattery1;
+            cellZoneInside inside;
+        }
+        FanDiskBattery2{
+            level $Fan_RefLvl;
+            faceZone FanDiskBattery2_faceZone;
+            cellZone FanDiskBattery2;
+            cellZoneInside inside;
+        }
+
+    }
+    resolveFeatureAngle 10;
+
+    // Region-wise refinement
+    refinementRegions
+    {
+
+        // ===== Monocoque / Susp / Upright / RadiatorDuct
+        // Shell estese a 4 (era 3)
+    	DP_Monocoque
+        {
+            mode distance;
+            levels (($dist1Mono $ref1Mono) ($dist2Mono $ref2Mono) ($dist3Mono $ref3Mono) ($dist4Mono $ref4Mono));
+        }
+
+    	DP_Monocoque_duct
+        {
+            mode distance;
+            levels (($dist1Mono_duct $ref1Mono_duct) ($dist2Mono_duct $ref2Mono_duct) ($dist3Mono_duct $ref3Mono_duct));
+        }
+
+        DP_Susp
+        {
+            mode distance;
+            levels (($dist1Mono $ref1Mono) ($dist2Mono $ref2Mono) ($dist3Mono $ref3Mono) ($dist4Mono $ref4Mono));
+        }
+
+        DP_Upright
+        {
+            mode distance;
+            levels (($dist1Mono $ref1Mono) ($dist2Mono $ref2Mono) ($dist3Mono $ref3Mono) ($dist4Mono $ref4Mono));
+        }
+
+        // ===== Superfici "piccole" - shell estese a 7 (era 6 con buco a lvl 4)
+        DP_Tyre_Plinth_FR
+        {
+            mode distance;
+            levels (($dist1 $ref1) ($dist2 $ref2) ($dist3 $ref3) ($dist4 $ref4) ($dist5 $ref5) ($dist6 $ref6) ($dist7 $ref7));
+        }
+
+        DP_Tyre_Plinth_FL
+        {
+            mode distance;
+            levels (($dist1 $ref1) ($dist2 $ref2) ($dist3 $ref3) ($dist4 $ref4) ($dist5 $ref5) ($dist6 $ref6) ($dist7 $ref7));
+        }
+
+        DP_Tyre_Plinth_Rear
+        {
+            mode distance;
+            levels (($dist1 $ref1) ($dist2 $ref2) ($dist3 $ref3) ($dist4 $ref4) ($dist5 $ref5) ($dist6 $ref6) ($dist7 $ref7));
+        }
+
+        DP_Undertray
+        {
+            mode distance;
+            levels (($dist1 $ref1) ($dist2 $ref2) ($dist3 $ref3) ($dist4 $ref4) ($dist5 $ref5) ($dist6 $ref6) ($dist7 $ref7));
+        }
+
+        DP_FW
+        {
+            mode distance;
+            levels (($dist1 $ref1) ($dist2 $ref2) ($dist3 $ref3) ($dist4 $ref4) ($dist5 $ref5) ($dist6 $ref6) ($dist7 $ref7));
+        }
+
+        DP_RW
+        {
+            mode distance;
+            levels (($dist1 $ref1) ($dist2 $ref2) ($dist3 $ref3) ($dist4 $ref4) ($dist5 $ref5) ($dist6 $ref6) ($dist7 $ref7));
+        }
+
+        DP_Diffuser
+        {
+            mode distance;
+            levels (($dist1 $ref1) ($dist2 $ref2) ($dist3 $ref3) ($dist4 $ref4) ($dist5 $ref5) ($dist6 $ref6) ($dist7 $ref7));
+        }
+
+        DP_FL_Wheel
+        {
+            mode distance;
+            levels (($dist1 $ref1) ($dist2 $ref2) ($dist3 $ref3) ($dist4 $ref4) ($dist5 $ref5) ($dist6 $ref6) ($dist7 $ref7));
+        }
+
+        DP_FR_Wheel
+        {
+            mode distance;
+            levels (($dist1 $ref1) ($dist2 $ref2) ($dist3 $ref3) ($dist4 $ref4) ($dist5 $ref5) ($dist6 $ref6) ($dist7 $ref7));
+        }
+
+        DP_RL_Wheel
+        {
+            mode distance;
+            levels (($dist1 $ref1) ($dist2 $ref2) ($dist3 $ref3) ($dist4 $ref4) ($dist5 $ref5) ($dist6 $ref6) ($dist7 $ref7));
+        }
+
+        DP_RR_Wheel
+        {
+            mode distance;
+            levels (($dist1 $ref1) ($dist2 $ref2) ($dist3 $ref3) ($dist4 $ref4) ($dist5 $ref5) ($dist6 $ref6) ($dist7 $ref7));
+        }
+
+        DP_RadiatorDuct
+        {
+            mode distance;
+            levels (($dist1 $ref1) ($dist2 $ref2) ($dist3 $ref3) ($dist4 $ref4) ($dist5 $ref5) ($dist6 $ref6) ($dist7 $ref7));
+        }
+
+        // ===== Refinement boxes esistenti
+        refinementBox
+        {
+            mode inside;
+            levels (($lvl1 $lvl1));
+        }
+
+        refinementBox2
+        {
+            mode inside;
+            levels (($lvl2 $lvl2));
+        }
+
+        refinementBox3
+        {
+            mode inside;
+            levels (($lvl3 $lvl3));
+        }
+
+        refinementBox4
+        {
+            mode inside;
+            levels (($lvl4 $lvl4));
+        }
+
+        refinementBox5
+        {
+            mode inside;
+            levels (($lvl5 $lvl5));
+        }
+
+        refinementBox6
+        {
+            mode inside;
+            levels (($lvl6 $lvl6));
+        }
+
+        refinementBox7
+        {
+            mode inside;
+            levels (($lvl7 $lvl7));
+        }
+        refinementBox8
+        {
+            mode inside;
+            levels (($lvl8 $lvl8));
+        }
+        refinementBox9
+        {
+            mode inside;
+            levels (($lvl9 $lvl9));
+        }
+        refinementBox10
+        {
+            mode inside;
+            levels (($lvl10 $lvl10));
+        }
+        refinementBox11
+        {
+            mode inside;
+            levels (($lvl11 $lvl11));
+        }
+
+        // ===== NUOVI box di transizione attorno alla macchina
+        refinementBox12
+        {
+            mode inside;
+            levels (($lvl12 $lvl12));
+        }
+        refinementBox13
+        {
+            mode inside;
+            levels (($lvl13 $lvl13));
+        }
+        refinementBox14
+        {
+            mode inside;
+            levels (($lvl14 $lvl14));
+        }
+
+
+        Porous_Radiator
+        {
+        	mode 		inside;
+        	levels		($Porous_RefLvl);
+        }
+        Porous_Battery
+        {
+        	mode 		inside;
+        	levels		($Porous_RefLvl);
+        }
+        FanDisk_Radiator
+        {
+        	mode 		inside;
+        	levels		($Fan_RefLvl);
+        }
+        FanDiskBattery1
+        {
+        	mode 		inside;
+        	levels		($Fan_RefLvl);
+        }
+        FanDiskBattery2
+        {
+        	mode 		inside;
+
+        	levels		($Fan_RefLvl);
+        }
+
+    };
+
+
+    locationInMesh (10.1 10.1 10.1);
+
+    allowFreeStandingZoneFaces false;
+}
+
+
+// Settings for the snapping.
+snapControls
+{
+    nSmoothPatch 5;          // v4: era 3 - piu' smoothing post-snap per pulire i pattern ondulati
+    tolerance 1.5;           // v4: era 2.0 - snap piu' selettivo, meno overshoot
+    nSolveIter 30;
+    nRelaxIter 5;
+    nFeatureSnapIter 30;     // v4: era 20 - piu' tentativi per catturare feature edge complessi
+    implicitFeatureSnap false;
+    explicitFeatureSnap true;
+    multiRegionFeatureSnap false;
+}
+
+
+
+// Settings for the layer addition.
+addLayersControls
+{
+    relativeSizes $relativeSizes;
+
+    layers
+    {
+        DP_Monocoque		{
+        				nSurfaceLayers $Mono_nLayers;
+        			   	firstLayerThickness $firstLayerThickness_mono;
+        			   	expansionRatio $expansionRatio_mono;
+        			}
+        DP_Monocoque_duct		{
+        				nSurfaceLayers 0;
+        			}
+
+        DP_Susp		       {
+        				nSurfaceLayers $Susp_nLayers;
+        			   	firstLayerThickness $firstLayerThickness_susp;
+        			   	expansionRatio $expansionRatio_susp;
+    				}
+
+        DP_Upright            {
+        				nSurfaceLayers $Upright_nLayers;
+        			   	firstLayerThickness $firstLayerThickness_mono;
+        			   	expansionRatio $expansionRatio_mono;
+    				}
+
+
+        DP_Undertray          {
+                       			nSurfaceLayers $UT_nLayers;
+                        		firstLayerThickness $firstLayerThickness_UT;
+                        		expansionRatio $expansionRatio_UT;
+                   		 }
+
+        DP_FW                 {
+                       			nSurfaceLayers $FW_nLayers;
+                        		firstLayerThickness $firstLayerThickness_FW;
+        			    	expansionRatio $expansionRatio_FW;
+        			}
+
+        DP_RW                 {
+                        		nSurfaceLayers $RW_nLayers;
+                        		firstLayerThickness $firstLayerThickness_RW;     // <-- bugfix nome chiave (era firstLayerThickness_RW $firstLayerThickness_RW; doppione)
+                        		expansionRatio $expansionRatio_RW;
+                    		}
+
+        DP_Diffuser           {
+        				nSurfaceLayers $UB_nLayers;
+        			   	firstLayerThickness $firstLayerThickness_diff;
+        			   	expansionRatio $expansionRatio_diff;
+    				}
+
+        DP_FL_Wheel           {
+        				nSurfaceLayers $Wheels_nLayers;
+        			   	firstLayerThickness $firstLayerThickness_wheels;
+        			   	expansionRatio $expansionRatio_wheels;
+    				}
+
+        DP_FR_Wheel           {
+        				nSurfaceLayers $Wheels_nLayers;
+        			   	firstLayerThickness $firstLayerThickness_wheels;
+        			   	expansionRatio $expansionRatio_wheels;
+    				}
+
+        DP_RL_Wheel           {
+        				nSurfaceLayers $Wheels_nLayers;
+        			   	firstLayerThickness $firstLayerThickness_wheels;
+        			   	expansionRatio $expansionRatio_wheels;
+    				}
+
+        DP_RR_Wheel           {
+        				nSurfaceLayers $Wheels_nLayers;
+        			   	firstLayerThickness $firstLayerThickness_wheels;
+        			   	expansionRatio $expansionRatio_wheels;
+    				}
+
+        // v4: PLINTH = 0 LAYER (impossibile coprirli, anche il baseline era al 5-10%)
+        DP_Tyre_Plinth_FR        {   nSurfaceLayers 0;  }
+        DP_Tyre_Plinth_FL        {   nSurfaceLayers 0;  }
+        DP_Tyre_Plinth_Rear      {   nSurfaceLayers 0;  }
+
+        // v4: RadiatorDuct con parametri suoi (era condiviso con mono ma il
+        // duct e' piu' stretto, total layer 10.7mm intasava il duct largo 145mm)
+        DP_RadiatorDuct		{
+        				nSurfaceLayers $RadDuct_nLayers;       // 3 layer
+        			   	firstLayerThickness $firstLayerThickness_RadDuct;  // 1.5mm
+        			   	expansionRatio $expansionRatio_RadDuct;  // 1.15 -> total 5.2mm
+        			}
+
+        ground                {
+        				nSurfaceLayers $ground_nLayers;
+        				relativeSizes true;
+        			   	firstLayerThickness $firstLayerThickness_ground;
+        			   	expansionRatio $expansionRatio_ground;
+    				}
+    }
+
+    expansionRatio $expansionRatio;
+
+    firstLayerThickness $firstLayerThickness;
+
+    // === v4: minThickness 0.00003 m (= 30 micron) ===
+    // Compromesso fra baseline (0.1um, accetta TUTTO, 25k short edges) e v2/v3
+    // (0.1mm, troppo aggressivo, scartava layer compressi al 2-5% nominale).
+    // Con firstLayer minimo 0.6mm, 30um = 5% del nominale. Accettati layer
+    // compressi fino al 95% (= praticamente tutto cio' che il baseline accettava
+    // tranne i puntiformi sotto 30um che facevano gli short edges critici).
+    minThickness 0.00003;
+
+    // === v2: nGrow RIPRISTINATO a 0 (era 1 in v1) ===
+    // In v1 con nGrow=1 + altri parametri stretti i layer fallivano.
+    // Ripristino baseline per dare a snappy massima libertà di estrusione.
+    nGrow 0;
+
+    // Advanced settings
+    featureAngle $featureAngle;
+    layerTerminationAngle -180;
+    slipFeatureAngle $slipFeatureAngle;
+    additionalReporting true;
+
+    nSmoothSurfaceNormals $nSmoothSurfaceNormals;
+    nSmoothNormals $nSmoothNormals;
+    nSmoothThickness $nSmoothThickness;
+    maxFaceThicknessRatio $maxFaceThicknessRatio;
+    maxThicknessToMedialRatio $maxThicknessToMedialRatio;
+    minMedialAxisAngle $minMedialAxisAngle;
+
+    // === v2: nBufferCellsNoExtrude RIPRISTINATO a 0 (era 2 in v1) ===
+    // In v1 con 2 buffer cells, il "no-extrude" si propagava troppo: in zone
+    // strette dove un layer falliva, anche 2 celle adiacenti restavano senza
+    // layer. Ripristino baseline per evitare cascata di fallimenti.
+    nBufferCellsNoExtrude 0;
+
+    nLayerIter 30;
+    nRelaxedIter 25;
+}
+
+
+
+// Generic mesh quality settings.
+meshQualityControls{
+    #include "meshQualityDict";
+}
+
+// Write flags
+writeFlags
+(
+    layerSets
+    layerFields
+);
+
+
+// Merge tolerance.
+mergeTolerance 1e-6;
+
+
+// ************************************************************************* //

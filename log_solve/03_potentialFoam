@@ -1,0 +1,73 @@
+/*---------------------------------------------------------------------------*\
+| =========                 |                                                 |
+| \\      /  F ield         | OpenFOAM: The Open Source CFD Toolbox           |
+|  \\    /   O peration     | Version:  2312                                  |
+|   \\  /    A nd           | Website:  www.openfoam.com                      |
+|    \\/     M anipulation  |                                                 |
+\*---------------------------------------------------------------------------*/
+Build  : _9a9aeb73-20260127 OPENFOAM=2312 patch=260127 version=2312
+Arch   : "LSB;label=32;scalar=64"
+Exec   : potentialFoam -parallel
+Date   : May 13 2026
+Time   : 14:52:41
+Host   : luca
+PID    : 5160
+I/O    : uncollated
+Case   : /home/luca/OpenFOAM/luca-v2312/run/DP-case-half-car-personal-case-main
+nProcs : 12
+Hosts  :
+(
+    (luca 12)
+)
+Pstream initialized with:
+    floatTransfer      : false
+    nProcsSimpleSum    : 0
+    nonBlockingExchange: 0 (tuning: 0)
+    exchange algorithm : 0
+    commsType          : nonBlocking
+    polling iterations : 0
+trapFpe: Floating point exception trapping enabled (FOAM_SIGFPE).
+fileModificationChecking : Monitoring run-time modified files using timeStampMaster (fileModificationSkew 5, maxFileModificationPolls 20)
+allowSystemOperations : Allowing user-supplied system call operations
+
+// * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * * //
+Create time
+
+--> FOAM Warning : 
+    From void* Foam::dlLibraryTable::openLibrary(const Foam::fileName&, bool)
+    in file db/dynamicLibrary/dlLibraryTable/dlLibraryTable.C at line 188
+    Could not load "forceCoeffsModified.so"
+libforceCoeffsModified.so: cannot open shared object file: No such file or directory
+Create mesh for time = 0
+
+
+potentialFlow: Operating solver in PISO mode
+
+Reading velocity field U
+
+Constructing pressure field p
+
+Constructing velocity potential field Phi
+
+No MRF models present
+
+
+Calculating potential flow
+GAMG:  Solving for Phi, Initial residual = 1, Final residual = 0.00713374, No Iterations 7
+GAMG:  Solving for Phi, Initial residual = 0.000414384, Final residual = 2.78914e-06, No Iterations 6
+GAMG:  Solving for Phi, Initial residual = 0.000128624, Final residual = 1.05431e-06, No Iterations 5
+GAMG:  Solving for Phi, Initial residual = 7.30592e-05, Final residual = 3.5999e-07, No Iterations 6
+GAMG:  Solving for Phi, Initial residual = 5.45153e-05, Final residual = 2.66912e-07, No Iterations 6
+GAMG:  Solving for Phi, Initial residual = 4.34836e-05, Final residual = 2.13084e-07, No Iterations 6
+GAMG:  Solving for Phi, Initial residual = 3.63951e-05, Final residual = 3.63761e-07, No Iterations 5
+GAMG:  Solving for Phi, Initial residual = 3.09302e-05, Final residual = 3.0304e-07, No Iterations 5
+GAMG:  Solving for Phi, Initial residual = 2.67657e-05, Final residual = 2.5684e-07, No Iterations 5
+GAMG:  Solving for Phi, Initial residual = 2.34439e-05, Final residual = 2.22354e-07, No Iterations 5
+GAMG:  Solving for Phi, Initial residual = 2.07493e-05, Final residual = 1.94509e-07, No Iterations 5
+Continuity error = 8.06252e-06
+Interpolated velocity error = 1.40324e-05
+ExecutionTime = 52.75 s  ClockTime = 53 s
+
+End
+
+Finalising parallel run

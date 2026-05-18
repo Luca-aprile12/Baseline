@@ -1,0 +1,21 @@
+<?xml version='1.0'?>
+<!-- nonOrthoFaces -->
+<VTKFile type='PolyData' version='0.1' byte_order='LittleEndian' header_type='UInt64'>
+  <PolyData>
+    <Piece NumberOfPoints='14' NumberOfPolys='4'>
+      <Points>
+        <DataArray type='Float32' Name='Points' NumberOfComponents='3' format='binary'>
+qAAAAAAAAADWxNs/3td/PX3gfj4vxNs/AH2HPeMRfz5ut9s/dx6HPUJxgD7UuNs/siaAPbOQgD56Ptw/WKHAPiZlQD6WP9w/dJ3APrJ7Pz66Qdw/blO+PtwCPz5DN9w/clq+PvAAQT6YQNw/J693PmYPQT7fRNw/PKh3PjoOPz4lRdw/ySh0PtqbPz4QP9w/zCl0Pg6JQD7bPtw/kbF7PmoiQT6WRdw/yK17Pjv7Pj4=
+        </DataArray>
+      </Points>
+      <Polys>
+        <DataArray type='Int32' Name='connectivity' format='binary'>
+AAEAAAAAAAAAAAAAAQAAAAIAAAADAAAABAAAAAUAAAAGAAAABwAAAAgAAAAJAAAACgAAAAsAAAAIAAAADAAAAA0AAAAJAAAA
+        </DataArray>
+        <DataArray type='Int32' Name='offsets' format='binary'>
+EAAAAAAAAAAEAAAACAAAAAwAAAAQAAAA
+        </DataArray>
+      </Polys>
+    </Piece>
+  </PolyData>
+</VTKFile>
